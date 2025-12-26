@@ -326,7 +326,7 @@ class RNMMChatService(
     //endregion
 
     //region ActivityEventListener
-    override fun onActivityResult(activity: Activity?, requestCode: Int, resultCode: Int, data: Intent?) {
+    override fun onActivityResult(activity: Activity, requestCode: Int, resultCode: Int, data: Intent?) {
         val fragmentActivity = Utils.getFragmentActivity(reactContext) ?: return
         val fragment = fragmentActivity.supportFragmentManager.findFragmentByTag(Utils.RN_IN_APP_CHAT_FRAGMENT_TAG)
         if (fragment == null) {
@@ -336,7 +336,7 @@ class RNMMChatService(
         fragment.onActivityResult(requestCode and 0xffff, resultCode, data)
     }
 
-    override fun onNewIntent(intent: Intent?) {
+    override fun onNewIntent(intent: Intent) {
         // Activity `onNewIntent` - no-op
     }
     //endregion

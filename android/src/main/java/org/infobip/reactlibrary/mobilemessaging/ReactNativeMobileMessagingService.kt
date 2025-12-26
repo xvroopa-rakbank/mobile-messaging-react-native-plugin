@@ -635,7 +635,7 @@ class ReactNativeMobileMessagingService(
         }
     }
 
-    override fun onNewIntent(intent: Intent?) {
+    override fun onNewIntent(intent: Intent) {
         // Empty implementation
     }
 
