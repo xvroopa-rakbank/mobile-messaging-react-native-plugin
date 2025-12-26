@@ -36,75 +36,75 @@ class MobileMessagingModule(reactContext: ReactApplicationContext) : NativeMobil
 
     // Initialization
     override fun init(config: ReadableMap, successCallback: Callback, errorCallback: Callback) {
-        RNMMLogger.d(TAG, "Init...")
+        Log.d(TAG, "Init...")
         service.init(config, successCallback, errorCallback)
     }
 
     // Default message storage
     override fun defaultMessageStorage_find(messageId: String, onSuccess: Callback, onError: Callback) {
-        RNMMLogger.d(TAG, "defaultMessageStorage_find...")
+        Log.d(TAG, "defaultMessageStorage_find...")
         service.defaultMessageStorage_find(messageId, onSuccess, onError)
     }
 
     override fun defaultMessageStorage_findAll(onSuccess: Callback, onError: Callback) {
-        RNMMLogger.d(TAG, "defaultMessageStorage_findAll...")
+        Log.d(TAG, "defaultMessageStorage_findAll...")
         service.defaultMessageStorage_findAll(onSuccess, onError)
     }
 
     override fun defaultMessageStorage_delete(messageId: String, onSuccess: Callback, onError: Callback) {
-        RNMMLogger.d(TAG, "defaultMessageStorage_delete...")
+        Log.d(TAG, "defaultMessageStorage_delete...")
         service.defaultMessageStorage_delete(messageId, onSuccess, onError)
     }
 
     override fun defaultMessageStorage_deleteAll(onSuccess: Callback, onError: Callback) {
-        RNMMLogger.d(TAG, "defaultMessageStorage_deleteAll...")
+        Log.d(TAG, "defaultMessageStorage_deleteAll...")
         service.defaultMessageStorage_deleteAll(onSuccess, onError)
     }
 
     // Inbox
     override fun fetchInboxMessages(token: String, externalUserId: String, filterOptions: ReadableMap, onSuccess: Callback, onError: Callback) {
-        RNMMLogger.d(TAG, "fetchInboxMessages...")
+        Log.d(TAG, "fetchInboxMessages...")
         service.fetchInboxMessages(token, externalUserId, filterOptions, onSuccess, onError)
     }
 
     override fun fetchInboxMessagesWithoutToken(externalUserId: String, filterOptions: ReadableMap, onSuccess: Callback, onError: Callback) {
-        RNMMLogger.d(TAG, "fetchInboxMessagesWithoutToken...")
+        Log.d(TAG, "fetchInboxMessagesWithoutToken...")
         service.fetchInboxMessagesWithoutToken(externalUserId, filterOptions, onSuccess, onError)
     }
 
     override fun setInboxMessagesSeen(externalUserId: String, messageIds: ReadableArray, onSuccess: Callback, onError: Callback) {
-        RNMMLogger.d(TAG, "setInboxMessagesSeen...")
+        Log.d(TAG, "setInboxMessagesSeen...")
         service.setInboxMessagesSeen(externalUserId, messageIds, onSuccess, onError)
     }
 
     override fun saveUser(userData: ReadableMap, successCallback: Callback, errorCallback: Callback) {
-        RNMMLogger.d(TAG, "Save user...")
+        Log.d(TAG, "Save user...")
         service.saveUser(userData, successCallback, errorCallback)
     }
 
     override fun fetchUser(successCallback: Callback, errorCallback: Callback) {
-        RNMMLogger.d(TAG, "Fetch user...")
+        Log.d(TAG, "Fetch user...")
         service.fetchUser(successCallback, errorCallback)
     }
 
     override fun getUser(successCallback: Callback) {
-        RNMMLogger.d(TAG, "Get user...")
+        Log.d(TAG, "Get user...")
         service.getUser(successCallback)
     }
 
     // Installation
     override fun saveInstallation(installation: ReadableMap, successCallback: Callback, errorCallback: Callback) {
-        RNMMLogger.d(TAG, "Save installation...")
+        Log.d(TAG, "Save installation...")
         service.saveInstallation(installation, successCallback, errorCallback)
     }
 
     override fun fetchInstallation(successCallback: Callback, errorCallback: Callback) {
-        RNMMLogger.d(TAG, "Fetch installation...")
+        Log.d(TAG, "Fetch installation...")
         service.fetchInstallation(successCallback, errorCallback)
     }
 
     override fun getInstallation(successCallback: Callback) {
-        RNMMLogger.d(TAG, "Get installation...")
+        Log.d(TAG, "Get installation...")
         service.getInstallation(successCallback)
     }
 
@@ -118,73 +118,73 @@ class MobileMessagingModule(reactContext: ReactApplicationContext) : NativeMobil
     }
 
     override fun personalize(context: ReadableMap, successCallback: Callback, errorCallback: Callback) {
-        RNMMLogger.d(TAG, "Personalize...")
+        Log.d(TAG, "Personalize...")
         service.personalize(context, successCallback, errorCallback)
     }
 
     override fun depersonalize(successCallback: Callback, errorCallback: Callback) {
-        RNMMLogger.d(TAG, "Depersonalize...")
+        Log.d(TAG, "Depersonalize...")
         service.depersonalize(successCallback, errorCallback)
     }
 
     override fun depersonalizeInstallation(pushRegistrationId: String, successCallback: Callback, errorCallback: Callback) {
-        RNMMLogger.d(TAG, "Depersonalize installation...")
+        Log.d(TAG, "Depersonalize installation...")
         service.depersonalizeInstallation(pushRegistrationId, successCallback, errorCallback)
     }
 
     // Events
     override fun submitEvent(eventData: ReadableMap, onError: Callback) {
-        RNMMLogger.d(TAG, "submitEvent...")
+        Log.d(TAG, "submitEvent...")
         service.submitEvent(eventData, onError)
     }
 
     override fun submitEventImmediately(eventData: ReadableMap, onSuccess: Callback, onError: Callback) {
-        RNMMLogger.d(TAG, "submitEventImmediately...")
+        Log.d(TAG, "submitEventImmediately...")
         service.submitEventImmediately(eventData, onSuccess, onError)
     }
 
     override fun markMessagesSeen(messageIds: ReadableArray, successCallback: Callback, errorCallback: Callback) {
-        RNMMLogger.d(TAG, "MarkMessagesSeen...")
+        Log.d(TAG, "MarkMessagesSeen...")
         service.markMessagesSeen(messageIds, successCallback, errorCallback)
     }
 
     // Remote notifications (Android specific)
     override fun registerForAndroidRemoteNotifications() {
-        RNMMLogger.d(TAG, "Register for Android remote notifications...")
+        Log.d(TAG, "Register for Android remote notifications...")
         service.registerForAndroidRemoteNotifications()
     }
 
     // Dialog for error (UI)
     override fun showDialogForError(errorCode: Double, successCallback: Callback, errorCallback: Callback) {
-        RNMMLogger.d(TAG, "ShowDialogForError...")
+        Log.d(TAG, "ShowDialogForError...")
         service.showDialogForError(errorCode, successCallback, errorCallback)
     }
 
     // JWT
     override fun setUserDataJwt(jwt: String?, successCallback: Callback, errorCallback: Callback) {
-        RNMMLogger.d(TAG, "SetUserDataJwt...")
+        Log.d(TAG, "SetUserDataJwt...")
         service.setUserDataJwt(jwt, successCallback, errorCallback)
     }
 
     // Custom message storage from JS
     override fun messageStorage_provideFindAllResult(messages: ReadableArray) {
-        RNMMLogger.d(TAG, "MessageStorage_provideFindAllResult...")
+        Log.d(TAG, "MessageStorage_provideFindAllResult...")
         service.messageStorage_provideFindAllResult(messages)
     }
 
     override fun messageStorage_provideFindResult(message: ReadableMap) {
-        RNMMLogger.d(TAG, "MessageStorage_provideFindResult...")
+        Log.d(TAG, "MessageStorage_provideFindResult...")
         service.messageStorage_provideFindResult(message)
     }
 
     // Event system methods (required for React Native EventEmitter)
     override fun addListener(eventName: String) {
-        RNMMLogger.d(TAG, "addListener: $eventName")
+        Log.d(TAG, "addListener: $eventName")
         service.addListener(eventName)
     }
 
     override fun removeListeners(count: Double) {
-        RNMMLogger.d(TAG, "removeListeners: $count")
+        Log.d(TAG, "removeListeners: $count")
         service.removeListeners(count.toInt())
     }
 

@@ -34,19 +34,19 @@ class RNMMWebRTCUIModule(
 
     @ReactMethod
     fun enableChatCalls(onSuccess: Callback, onError: Callback) {
-        RNMMLogger.i(TAG, "enableChatCalls()")
+        Log.i(TAG, "enableChatCalls()")
         service.enableChatCalls(onSuccess, onError)
     }
 
     @ReactMethod
     fun enableCalls(identity: String, onSuccess: Callback, onError: Callback) {
-        RNMMLogger.i(TAG, "enableCalls()")
+        Log.i(TAG, "enableCalls()")
         service.enableCalls(identity, onSuccess, onError)
     }
 
     @ReactMethod
     fun disableCalls(onSuccess: Callback, onError: Callback) {
-        RNMMLogger.i(TAG, "disableCalls()")
+        Log.i(TAG, "disableCalls()")
         service.disableCalls(onSuccess, onError)
     }
 }

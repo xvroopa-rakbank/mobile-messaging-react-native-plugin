@@ -29,82 +29,77 @@ class RNMMChatModule(reactContext: ReactApplicationContext) : NativeRNMMChatSpec
     override fun getName(): String = NAME
 
     override fun showChat(args: ReadableMap?) {
-        RNMMLogger.i(TAG, "showChat()")
+        Log.i(TAG, "showChat()")
         service.showChat(args)
     }
 
     override fun showThreadsList() {
-        RNMMLogger.i(TAG, "showThreadsList()")
+        Log.i(TAG, "showThreadsList()")
         // iOS only
     }
 
     override fun getMessageCounter(onSuccess: Callback) {
-        RNMMLogger.i(TAG, "getMessageCounter()")
+        Log.i(TAG, "getMessageCounter()")
         service.getMessageCounter(onSuccess)
     }
 
-    override fun isChatAvailable(onSuccess: Callback) {
-        RNMMLogger.i(TAG, "isChatAvailable()")
-        service.isChatAvailable(onSuccess)
-    }
-
     override fun resetMessageCounter() {
-        RNMMLogger.i(TAG, "resetMessageCounter()")
+        Log.i(TAG, "resetMessageCounter()")
         service.resetMessageCounter()
     }
 
     override fun setLanguage(localeString: String, onSuccess: Callback, onError: Callback) {
-        RNMMLogger.i(TAG, "setLanguage()")
+        Log.i(TAG, "setLanguage()")
         service.setLanguage(localeString, onSuccess, onError)
     }
 
     override fun sendContextualData(data: String, multithreadStrategyFlag: String, onSuccess: Callback, onError: Callback) {
-        RNMMLogger.i(TAG, "sendContextualData()")
+        Log.i(TAG, "sendContextualData()")
         service.sendContextualData(data, multithreadStrategyFlag, onSuccess, onError)
     }
 
     override fun setWidgetTheme(widgetTheme: String?) {
-        RNMMLogger.i(TAG, "setWidgetTheme()")
+        Log.i(TAG, "setWidgetTheme()")
         service.setWidgetTheme(widgetTheme)
     }
 
     override fun setChatCustomization(map: ReadableMap?) {
-        RNMMLogger.i(TAG, "setChatCustomization()")
+        Log.i(TAG, "setChatCustomization()")
         service.setChatCustomization(map)
     }
 
     override fun setChatPushTitle(title: String?) {
-        RNMMLogger.i(TAG, "setChatPushTitle()")
+        Log.i(TAG, "setChatPushTitle()")
         service.setChatPushTitle(title)
     }
 
     override fun setChatPushBody(body: String?) {
-        RNMMLogger.i(TAG, "setChatPushBody()")
+        Log.i(TAG, "setChatPushBody()")
         service.setChatPushBody(body)
     }
 
     override fun restartConnection() {
-        RNMMLogger.i(TAG, "restartConnection()")
+        Log.i(TAG, "restartConnection()")
         // iOS only
     }
 
     override fun stopConnection() {
-        RNMMLogger.i(TAG, "stopConnection()")
+        Log.i(TAG, "stopConnection()")
         // iOS only
     }
 
     override fun setChatJwtProvider() {
-        RNMMLogger.i(TAG, "setChatJwtProvider()")
+        Log.i(TAG, "setChatJwtProvider()")
         service.setChatJwtProvider()
     }
 
     override fun setChatJwt(jwt: String?) {
-        RNMMLogger.i(TAG, "setChatJwt()")
+        Log.i(TAG, "setChatJwt()")
         service.setChatJwt(jwt)
     }
 
     override fun setChatExceptionHandler(isHandlerPresent: Boolean) {
-        RNMMLogger.i(TAG, "setChatExceptionHandler()")
+        Log.i(TAG, "setChatExceptionHandler()")
         service.setChatExceptionHandler(isHandlerPresent)
     }
 

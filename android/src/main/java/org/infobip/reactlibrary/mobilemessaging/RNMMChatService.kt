@@ -81,7 +81,7 @@ class RNMMChatService(
                 override fun onReceive(context: Context, intent: Intent) {
                     val event = broadcastEventMap[intent.action]
                     if (event == null) {
-                        RNMMLogger.w(TAG, "Cannot process event for broadcast: ${intent.action}")
+                        Log.w(TAG, "Cannot process event for broadcast: ${intent.action}")
                         return
                     }
 
@@ -131,19 +131,13 @@ class RNMMChatService(
     fun getMessageCounter(onSuccess: Callback) {
         runCatchingExceptions("getMessageCounter()") {
             onSuccess.invoke(inAppChat.messageCounter)
-        }
-    }
-
-    fun isChatAvailable(onSuccess: Callback) {
-        runCatchingExceptions("isChatAvailable()") {
-            onSuccess.invoke(inAppChat.isChatAvailable())
-        }
+        } 
     }
 
     fun resetMessageCounter() {
         runCatchingExceptions("resetMessageCounter()") {
             inAppChat.resetMessageCounter()
-        }
+        } 
     }
 
     fun setLanguage(localeString: String, onSuccess: Callback, onError: Callback) {
@@ -162,7 +156,7 @@ class RNMMChatService(
                     }
                 })
             },
-            errorHandler = { t ->
+            errorHandler = { t -> 
                 onError.invoke(Utils.callbackError(t.message, null))
             }
         )
@@ -176,10 +170,10 @@ class RNMMChatService(
                 inAppChat.sendContextualData(data, MultithreadStrategy.valueOf(multithreadStrategyFlag))
                 onSuccess.invoke()
             },
-            errorHandler = { t ->
-                onError.invoke(Utils.callbackError(t.message, null))
+            errorHandler = { t -> 
+                onError.invoke(Utils.callbackError(t.message, null)) 
             }
-         )
+         ) 
     }
 
     fun setWidgetTheme(widgetTheme: String?) {
@@ -196,7 +190,7 @@ class RNMMChatService(
                     BitmapDrawable(context.resources, drawableStream)
                 }
             } catch (e: IOException) {
-                RNMMLogger.e("PluginChatCustomization.DrawableLoader", "Failed to load image $drawableSrc", e)
+                Log.e("PluginChatCustomization.DrawableLoader", "Failed to load image $drawableSrc", e)
                 null
             }
         }
@@ -231,7 +225,7 @@ class RNMMChatService(
         private fun sendRequestEvent() {
             reactContext
                 ?.let { ReactNativeEvent.send(EVENT_INAPPCHAT_JWT_REQUESTED, it)}
-                ?: RNMMLogger.e(TAG, "React context is null, cannot send request for JWT.")
+                ?: Log.e(TAG, "React context is null, cannot send request for JWT.")
         }
 
         fun requestJwt(callback: JwtProvider.JwtCallback) {
@@ -248,11 +242,11 @@ class RNMMChatService(
                     updateAwaitingState()
                 }
                 reactContext?.runOnUiQueueThread(runnable) ?: run {
-                    RNMMLogger.w(TAG, "React context is null, cannot resume with JWT value on UI thread.")
+                    Log.w(TAG, "React context is null, cannot resume with JWT value on UI thread.")
                     runnable.run()
                 }
             } catch (e: Exception) {
-                RNMMLogger.e(TAG, "Could not resume with JWT value $newJwt", e)
+                Log.e(TAG, "Could not resume with JWT value $newJwt", e)
             }
         }
 
@@ -263,11 +257,11 @@ class RNMMChatService(
                     updateAwaitingState()
                 }
                 reactContext?.runOnUiQueueThread(runnable) ?: run {
-                    RNMMLogger.w(TAG, "React context is null, cannot resume with JWT error on UI thread.")
+                    Log.w(TAG, "React context is null, cannot resume with JWT error on UI thread.")
                     runnable.run()
                 }
             } catch (e: Exception) {
-                RNMMLogger.e(TAG, "Could not resume with JWT error ${throwable.message}", e)
+                Log.e(TAG, "Could not resume with JWT error ${throwable.message}", e)
             }
         }
 
@@ -324,7 +318,7 @@ class RNMMChatService(
             override fun handleError(@NonNull exception: InAppChatException): Boolean {
                 reactContext
                     ?.let { ReactNativeEvent.send(EVENT_INAPPCHAT_EXCEPTION_RECEIVED, it, exception.toJSON())}
-                    ?: RNMMLogger.e(Utils.TAG, "React context is null, cannot propagate chat exception.")
+                    ?: Log.e(Utils.TAG, "React context is null, cannot propagate chat exception.")
                 return true
             }
         }
@@ -336,7 +330,7 @@ class RNMMChatService(
         val fragmentActivity = Utils.getFragmentActivity(reactContext) ?: return
         val fragment = fragmentActivity.supportFragmentManager.findFragmentByTag(Utils.RN_IN_APP_CHAT_FRAGMENT_TAG)
         if (fragment == null) {
-            RNMMLogger.w(TAG, "Can't find ${Utils.RN_IN_APP_CHAT_FRAGMENT_TAG} to provide onActivityResult")
+            Log.w(TAG, "Can't find ${Utils.RN_IN_APP_CHAT_FRAGMENT_TAG} to provide onActivityResult")
             return
         }
         fragment.onActivityResult(requestCode and 0xffff, resultCode, data)
@@ -349,15 +343,15 @@ class RNMMChatService(
 
     //region LifecycleEventListener
     override fun onHostResume() {
-        RNMMLogger.d(TAG, "onHostResume()")
+        Log.d(TAG, "onHostResume()")
     }
 
     override fun onHostPause() {
-        RNMMLogger.d(TAG, "onHostPause()")
+        Log.d(TAG, "onHostPause()")
     }
 
     override fun onHostDestroy() {
-        RNMMLogger.d(TAG, "onHostDestroy()")
+        Log.d(TAG, "onHostDestroy()")
         reactContext.removeActivityEventListener(this)
         reactContext.removeLifecycleEventListener(this)
     }
@@ -366,11 +360,11 @@ class RNMMChatService(
     //region Helpers
     private fun runCatchingExceptions(functionName: String, args: Array<out Any?> = emptyArray(), errorHandler: ((Throwable) -> Unit)? = null, block: () -> Unit) {
         val argsLog = if (args.isEmpty()) "" else " Arguments: ${args.joinToString()}"
-        RNMMLogger.d(TAG, "$functionName$argsLog")
+        Log.d(TAG, "$functionName$argsLog")
         try {
             block()
         } catch (throwable: Throwable) {
-            errorHandler?.invoke(throwable) ?: RNMMLogger.e(TAG, "$functionName error: ${throwable.message}", throwable)
+            errorHandler?.invoke(throwable) ?: Log.e(TAG, "$functionName error: ${throwable.message}", throwable)
         }
     }
     //endregion
@@ -384,7 +378,7 @@ class RNMMChatEventReceiver : ReactNativeBroadcastReceiver() {
 
     override fun onReceive(context: Context?, intent: Intent?) {
         if (InAppChatEvent.UNREAD_MESSAGES_COUNTER_UPDATED.key != intent?.action) {
-            RNMMLogger.w(TAG, "Cannot process event for broadcast: ${intent?.action}")
+            Log.w(TAG, "Cannot process event for broadcast: ${intent?.action}")
             return
         }
         val unreadChatMessagesCounter = intent.getIntExtra(BroadcastParameter.EXTRA_UNREAD_CHAT_MESSAGES_COUNT, 0)
@@ -402,7 +396,7 @@ class RNMMChatEventReceiver : ReactNativeBroadcastReceiver() {
         } else if (context != null) {
             CacheManager.saveEvent(context, eventType, unreadMessagesCounter)
         } else {
-            RNMMLogger.e(TAG, "Both reactContext and androidContext are null, can't emit or cache event " + eventType)
+            Log.e(TAG, "Both reactContext and androidContext are null, can't emit or cache event " + eventType)
         }
     }
 }

@@ -29,17 +29,17 @@ class RNMMWebRTCUIModule(
     override fun getName(): String = NAME
 
     override fun enableChatCalls(onSuccess: Callback, onError: Callback) {
-        RNMMLogger.i(TAG, "enableChatCalls()")
+        Log.i(TAG, "enableChatCalls()")
         service.enableChatCalls(onSuccess, onError)
     }
 
     override fun enableCalls(identity: String, onSuccess: Callback, onError: Callback) {
-        RNMMLogger.i(TAG, "enableCalls()")
+        Log.i(TAG, "enableCalls()")
         service.enableCalls(identity, onSuccess, onError)
     }
 
     override fun disableCalls(onSuccess: Callback, onError: Callback) {
-        RNMMLogger.i(TAG, "disableCalls()")
+        Log.i(TAG, "disableCalls()")
         service.disableCalls(onSuccess, onError)
     }
 }

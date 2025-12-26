@@ -134,11 +134,6 @@ class MobileMessaging {
     }
 
     /**
-     * Private global variable holding reference to platform native logs subscription.
-     */
-    #platformNativeLogsSubscription = null;
-
-    /**
      * Starts a new Mobile Messaging session.
      *
      * @name init
@@ -152,9 +147,9 @@ class MobileMessaging {
      *		messageStorage: '<Message storage save callback>',
      *		defaultMessageStorage: true,
      *	    fullFeaturedInAppsEnabled: true,
-     *		logging: <Boolean>,
      *		ios: {
-     *			notificationTypes: ['alert', 'sound', 'badge']
+     *			notificationTypes: ['alert', 'sound', 'badge'],
+     *			logging: <Boolean>
      *		},
      *	    android: {
      *			notificationIcon: <String>,
@@ -259,24 +254,8 @@ class MobileMessaging {
         }
 
         config.reactNativePluginVersion = require('../package').version;
-        
+
         ReactNativeMobileMessaging.init(config, onSuccess, onError);
-        
-        if (config.logging === true) {
-            if (this.#platformNativeLogsSubscription != null) {
-                this.unsubscribe(this.#platformNativeLogsSubscription);
-                this.#platformNativeLogsSubscription = null;
-            }
-             this.#platformNativeLogsSubscription = this.subscribe('internal.platformNativeLogSent', (debugPayload) => {
-                if (debugPayload.message.includes("RNMMERROR")) {
-                    console.error(debugPayload.message.replace("RNMMERROR", ""));
-                } else if (debugPayload.message.includes("RNMMWARN")) {
-                    console.warn(debugPayload.message.replace("RNMMWARN", ""));
-                } else {
-                    console.log(debugPayload.message);
-                }
-            });
-        }
     };
 
     /**
@@ -665,15 +644,6 @@ class MobileMessaging {
         RNMMChat.resetMessageCounter();
     };
 
-    /**
-     * Checks whether the in-app chat is ready to be shown to the user
-     * In-app chat is considered ready when the widget configuration has been synced and Infobip's unique push registration ID has been issued.
-     * @name isChatAvailable
-     * @param {Function} onResult callback with boolean indicating if chat is available
-     */
-    isChatAvailable(onResult) {
-        RNMMChat.isChatAvailable(onResult);
-    };
 
     /**
      * This method is iOS only and it has no effect in Android.

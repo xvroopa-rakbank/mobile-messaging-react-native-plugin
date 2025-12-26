@@ -37,7 +37,6 @@ class ReactNativeMobileMessaging: RCTEventEmitter  {
             EventName.messageStorage_save,
             EventName.messageStorage_find,
             EventName.messageStorage_findAll,
-            EventName.debugLoggerMessageReceived,
             EventName.inAppChat_availabilityUpdated,
             EventName.inAppChat_unreadMessageCounterUpdated,
             EventName.inAppChat_viewStateChanged,
@@ -64,7 +63,7 @@ class ReactNativeMobileMessaging: RCTEventEmitter  {
         }
         super.sendEvent(withName: name, body: body)
     }
-        
+    
     @objc
     override static func requiresMainQueueSetup() -> Bool {
         return true
@@ -79,7 +78,7 @@ class ReactNativeMobileMessaging: RCTEventEmitter  {
     }
     
     deinit {
-        self.eventsManager?.stop(stopObservations: true)
+        self.eventsManager?.stop()
     }
     
     @objc(init:onSuccess:onError:)
@@ -121,7 +120,7 @@ class ReactNativeMobileMessaging: RCTEventEmitter  {
     }
     
     private func start(configuration: RNMobileMessagingConfiguration, onSuccess: @escaping RCTResponseSenderBlock) {
-        self.eventsManager?.startObserving()
+        MobileMessaging.privacySettings.applicationCodePersistingDisabled = configuration.privacySettings[RNMobileMessagingConfiguration.Keys.applicationCodePersistingDisabled].unwrap(orDefault: false)
         MobileMessaging.privacySettings.systemInfoSendingDisabled = configuration.privacySettings[RNMobileMessagingConfiguration.Keys.systemInfoSendingDisabled].unwrap(orDefault: false)
         MobileMessaging.privacySettings.carrierInfoSendingDisabled = configuration.privacySettings[RNMobileMessagingConfiguration.Keys.carrierInfoSendingDisabled].unwrap(orDefault: false)
         MobileMessaging.privacySettings.userDataPersistingDisabled = configuration.privacySettings[RNMobileMessagingConfiguration.Keys.userDataPersistingDisabled].unwrap(orDefault: false)
@@ -138,7 +137,7 @@ class ReactNativeMobileMessaging: RCTEventEmitter  {
         }
         MobileMessaging.userAgent.pluginVersion = "reactNative \(configuration.reactNativePluginVersion)"
         if configuration.logging {
-            MobileMessaging.logger = RNMMLogger()
+            MobileMessaging.logger = MMDefaultLogger()
         }
 
         if configuration.inAppChatEnabled {
@@ -162,8 +161,8 @@ class ReactNativeMobileMessaging: RCTEventEmitter  {
         })
     }
     
-    private func stop(stopObservations: Bool = false, completion: @escaping () -> Void) {
-        self.eventsManager?.stop(stopObservations: stopObservations)
+    private func stop(completion: @escaping () -> Void) {
+        eventsManager?.stop()
         MobileMessaging.stop(false, completion: completion)
     }
     
@@ -473,9 +472,4 @@ class ReactNativeMobileMessaging: RCTEventEmitter  {
           return jwt
       }
     }
-    
-    var isChatAvailable: Bool {
-        return eventsManager?.isChatAvailable ?? false
-    }
-
 }

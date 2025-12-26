@@ -46,11 +46,6 @@ class RNMMChat: NSObject  {
         onResult([MobileMessaging.inAppChat?.getMessageCounter ?? 0])
     }
 
-    @objc(isChatAvailable:)
-    func isChatAvailable(onResult: @escaping RCTResponseSenderBlock) {
-        onResult([ReactNativeMobileMessaging.shared?.isChatAvailable ?? false])
-    }
-
     @objc(resetMessageCounter)
     func resetMessageCounter() {
         MobileMessaging.inAppChat?.resetMessageCounter()
@@ -90,8 +85,6 @@ class RNMMChat: NSObject  {
             self?.setNotNil(&chatsettings.errorLabelTextColor, ChatCustomizationKeys.networkErrorTextColor.getColor(from: settings))
             self?.setNotNil(&chatsettings.errorLabelBackgroundColor, ChatCustomizationKeys.networkErrorLabelBackgroundColor.getColor(from: settings))
             self?.setNotNil(&chatsettings.advancedSettings.mainPlaceholderTextColor, ChatCustomizationKeys.chatInputHintTextColor.getColor(from: settings))
-            self?.setNotNil(&chatsettings.advancedSettings.charCounterDefaultColor, ChatCustomizationKeys.chatInputCharCounterDefaultColor.getColor(from: settings))
-            self?.setNotNil(&chatsettings.advancedSettings.charCounterAlertColor, ChatCustomizationKeys.chatInputCharCounterAlertColor.getColor(from: settings))
         }
     }
     
@@ -180,6 +173,7 @@ class RNMMChat: NSObject  {
 }
 
 extension RNMMChat: MMInAppChatDelegate {
+
     @objc func getJWT() -> String? {
         guard willUseJWT else { return nil }
         var jwtResult: String?

@@ -57,34 +57,34 @@ class RNMMChatViewManager(
             COMMAND_SHOW_THREADS_LIST -> showThreadsList(view)
             COMMAND_SET_EXCEPTION_HANDLER -> setExceptionHandler(view, args?.getBoolean(0))
             else -> {
-                RNMMLogger.w(TAG, "RNMMChatViewManager received unsupported command with Id: $commandId")
+                Log.w(TAG, "RNMMChatViewManager received unsupported command with Id: $commandId")
             }
         }
     }
 
     @ReactProp(name = "sendButtonColor")
     fun setSendButtonColor(view: RNMMChatView, value: String?) {
-        RNMMLogger.i(TAG, "setSendButtonColor($value) is not supported in Android")
+        Log.i(TAG, "setSendButtonColor($value) is not supported in Android")
         // iOS only prop, no-op on Android
     }
  
     private fun add(view: RNMMChatView) {
-        RNMMLogger.i(TAG, "add()")
+        Log.i(TAG, "add()")
         view.add(reactContext, Utils.getFragmentActivity(reactContext))
     }
 
     private fun remove(view: RNMMChatView) {
-        RNMMLogger.i(TAG, "remove()")
+        Log.i(TAG, "remove()")
         view.remove(Utils.getFragmentActivity(reactContext))
     }
 
     private fun setExceptionHandler(view: RNMMChatView, isHandlerPresent: Boolean?) {
-        RNMMLogger.i(TAG, "setExceptionHandler()")
+        Log.i(TAG, "setExceptionHandler()")
         view.setExceptionHandler(isHandlerPresent ?: false, reactContext, Utils.getFragmentActivity(reactContext))
     }
 
     private fun showThreadsList(view: RNMMChatView) {
-        RNMMLogger.i(TAG, "showThreadsList()")
+        Log.i(TAG, "showThreadsList()")
         view.showThreadsList(Utils.getFragmentActivity(reactContext))
     }
 

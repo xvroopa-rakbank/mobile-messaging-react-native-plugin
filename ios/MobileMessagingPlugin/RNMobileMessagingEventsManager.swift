@@ -13,7 +13,6 @@ class RNMobileMessagingEventsManager {
     private var eventEmitter: RCTEventEmitter!
     public var hasEventListeners = false
     private var cachedMobileMessagingNotifications = [Notification]()
-    private(set) var isChatAvailable: Bool = false
 
     private let supportedNotifications: [String: String] = [
         EventName.messageReceived: MMNotificationMessageReceived,
@@ -47,8 +46,8 @@ class RNMobileMessagingEventsManager {
         setupObservingMMNotifications()
     }
 
-    func stop(stopObservations: Bool = false) {
-        setupObservingMMNotifications(stopObservations: stopObservations)
+    func stop() {
+        setupObservingMMNotifications(stopObservations: true)
         cachedMobileMessagingNotifications = []
     }
 
@@ -114,8 +113,7 @@ class RNMobileMessagingEventsManager {
             }
         case MMNotificationInAppChatAvailabilityUpdated:
             eventName = EventName.inAppChat_availabilityUpdated
-            isChatAvailable = notification.userInfo?[MMNotificationKeyInAppChatEnabled] as? Bool ?? false
-            notificationResult = isChatAvailable
+            notificationResult = notification.userInfo?[MMNotificationKeyInAppChatEnabled] as? Bool
         case MMNotificationInAppChatUnreadMessagesCounterUpdated:
             eventName = EventName.inAppChat_unreadMessageCounterUpdated
             notificationResult = notification.userInfo?[MMNotificationKeyInAppChatUnreadMessagesCounter] as? Int

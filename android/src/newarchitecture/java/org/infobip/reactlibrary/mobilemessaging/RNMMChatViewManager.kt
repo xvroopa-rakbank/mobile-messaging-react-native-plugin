@@ -41,27 +41,27 @@ class RNMMChatViewManager(
 
     @ReactProp(name = "sendButtonColor")
     override fun setSendButtonColor(view: RNMMChatView, value: String?) {
-        RNMMLogger.i(TAG, "setSendButtonColor($value) is not supported in Android")
+        Log.i(TAG, "setSendButtonColor($value) is not supported in Android")
         // iOS only prop, no-op on Android
     }
  
     override fun add(view: RNMMChatView) {
-        RNMMLogger.i(TAG, "add()")
+        Log.i(TAG, "add()")
         view.add(reactContext, Utils.getFragmentActivity(reactContext))
     }
 
     override fun remove(view: RNMMChatView) {
-        RNMMLogger.i(TAG, "remove()")
+        Log.i(TAG, "remove()")
         view.remove(Utils.getFragmentActivity(reactContext))
     }
 
     override fun setExceptionHandler(view: RNMMChatView, isHandlerPresent: Boolean) {
-        RNMMLogger.i(TAG, "setExceptionHandler()")
+        Log.i(TAG, "setExceptionHandler()")
         view.setExceptionHandler(isHandlerPresent, reactContext, Utils.getFragmentActivity(reactContext))
     }
 
     override fun showThreadsList(view: RNMMChatView) {
-        RNMMLogger.i(TAG, "showThreadsList()")
+        Log.i(TAG, "showThreadsList()")
         view.showThreadsList(Utils.getFragmentActivity(reactContext))
     }
 
