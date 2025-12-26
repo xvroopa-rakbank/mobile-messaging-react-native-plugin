@@ -635,7 +635,7 @@ class ReactNativeMobileMessagingService(
         }
     }
 
-    override fun onNewIntent(intent: Intent?) {
+    override fun onNewIntent(intent: Intent) {
         // Empty implementation
     }
 
@@ -1074,7 +1074,7 @@ class MessageEventReceiver : ReactNativeBroadcastReceiver() {
         var actionInputText: String? = null
 
         if (InteractiveEvent.NOTIFICATION_ACTION_TAPPED.key == intent?.action) {
-            val notificationAction = NotificationAction.createFrom(intent.extras)
+            val notificationAction = NotificationAction.createFrom(intent?.extras)
             actionId = notificationAction.id
             actionInputText = notificationAction.inputText
         }

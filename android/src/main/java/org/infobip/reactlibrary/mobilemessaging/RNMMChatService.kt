@@ -8,6 +8,7 @@
 
 package org.infobip.reactlibrary.mobilemessaging
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -183,6 +184,7 @@ class RNMMChatService(
     }
 
     private val reactNativeDrawableLoader = object : PluginChatCustomization.DrawableLoader {
+        @SuppressLint("LongLogTag")
         override fun loadDrawable(context: Context, drawableSrc: String?): Drawable? {
             if (drawableSrc.isNullOrBlank()) return null
             return try {
@@ -326,7 +328,7 @@ class RNMMChatService(
     //endregion
 
     //region ActivityEventListener
-    override fun onActivityResult(activity: Activity?, requestCode: Int, resultCode: Int, data: Intent?) {
+    override fun onActivityResult(activity: Activity, requestCode: Int, resultCode: Int, data: Intent?) {
         val fragmentActivity = Utils.getFragmentActivity(reactContext) ?: return
         val fragment = fragmentActivity.supportFragmentManager.findFragmentByTag(Utils.RN_IN_APP_CHAT_FRAGMENT_TAG)
         if (fragment == null) {
@@ -336,7 +338,7 @@ class RNMMChatService(
         fragment.onActivityResult(requestCode and 0xffff, resultCode, data)
     }
 
-    override fun onNewIntent(intent: Intent?) {
+    override fun onNewIntent(intent: Intent) {
         // Activity `onNewIntent` - no-op
     }
     //endregion
@@ -381,8 +383,10 @@ class RNMMChatEventReceiver : ReactNativeBroadcastReceiver() {
             Log.w(TAG, "Cannot process event for broadcast: ${intent?.action}")
             return
         }
-        val unreadChatMessagesCounter = intent.getIntExtra(BroadcastParameter.EXTRA_UNREAD_CHAT_MESSAGES_COUNT, 0)
-        emitOrCache(context, RNMMChatService.EVENT_INAPPCHAT_UNREAD_MESSAGES_COUNT_UPDATED, unreadChatMessagesCounter)
+        val unreadChatMessagesCounter = intent?.getIntExtra(BroadcastParameter.EXTRA_UNREAD_CHAT_MESSAGES_COUNT, 0)
+        if (unreadChatMessagesCounter != null) {
+            emitOrCache(context, RNMMChatService.EVENT_INAPPCHAT_UNREAD_MESSAGES_COUNT_UPDATED, unreadChatMessagesCounter)
+        }
     }
 
     private fun emitOrCache(context: Context?, eventType: String, unreadMessagesCounter: Int) {
